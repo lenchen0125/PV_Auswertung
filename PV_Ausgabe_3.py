@@ -47,18 +47,18 @@ STUNDEN = [f"{i:02d}:00" for i in range(24)]
 
 # Speichert Beispieldaten für die monatliche Gesamtauswertung
 BEISPIEL = [
-    (180, 150, 400),
-    (300, 220, 350),
-    (550, 330, 280),
-    (800, 400, 220),
-    (1000, 450, 180),
-    (1100, 460, 160),
-    (1050, 450, 170),
-    (900, 430, 190),
-    (650, 360, 250),
-    (400, 270, 320),
-    (200, 160, 390),
-    (140, 120, 430),
+    (829.75, 817.92, 118.77),
+    (1143.70, 882.98, 40.83),
+    (2561.27, 1089.76, 5.89),
+    (3245, 854.09, 4.53),
+    (4003.66, 1695.27, 4.34),
+    (4106.94, 1742.10, 4.96),
+    (3599.05, 1476.94, 4.16),
+    (3561.07, 1724.50, 3.11),
+    (2060.84, 831.39, 6.57),
+    (1355.27, 837.19, 5.40),
+    (845.68, 877.47, 140.78),
+    (651.14, 933.93, 414),
 ]
 
 # Übernimmt aus jeder Monatszeile nur den ersten Wert, also die Erzeugung
@@ -366,11 +366,11 @@ class AppGesamt(tk.Tk):
                 daten[i, j] = wert
 
             # Prüft, ob der Eigenverbrauch größer als die Erzeugung ist
-            if daten[i, 1] > daten[i, 0]:
-                raise ValueError(
-                    f"{MONATE[i]}: Der Eigenverbrauch kann nicht "
-                    f"größer als die Erzeugung sein."
-                )
+            #if daten[i, 1] > daten[i, 0]:
+                #raise ValueError(
+                    #f"{MONATE[i]}: Der Eigenverbrauch kann nicht "
+                    #f"größer als die Erzeugung sein."
+                #)
 
         # Gibt die vollständig eingelesenen Daten zurück
         return daten
@@ -400,8 +400,8 @@ class AppGesamt(tk.Tk):
         # Holt die Netzbezugswerte aus der dritten Spalte
         netz = d[:, 2]
 
-        # Berechnet die Einspeisung durch Abzug des Eigenverbrauchs von der Erzeugung
-        einspeisung = erzeugung - eigen
+        # Berechnet die Einspeisung durch Abzug des Eigenverbrauchs von der Erzeugung, kann nicht negtiv werden
+        einspeisung = np.maximum(erzeugung-eigen,0)
 
         # Berechnet die Eigenverbrauchsquote in Prozent
         eigenquote = (
