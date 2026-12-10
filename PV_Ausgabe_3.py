@@ -495,7 +495,7 @@ class AppGesamt(tk.Tk):
             color="#E05858"
         )
 
-        # Zeichnet den Netzbezug zusätzlich als rote Linie
+        # Zeichnet den Netzbezug zusätzlich als graue Linie
         ax2.plot(
             x, netz,
             "o-",
@@ -843,7 +843,7 @@ class AppStunden(tk.Tk):
         # Erstellt die Überschrift für die Erzeugungswerte
         tk.Label(
             rahmen,
-            text="Erzeugung (kWh)",
+            text="Erzeugung (kW)",
             font=("Arial", 10, "bold")
         ).grid(row=0, column=1, padx=15, pady=5)
 
@@ -1016,7 +1016,7 @@ class AppStunden(tk.Tk):
         # Erstellt 24 Positionen für die Stunden auf der X-Achse
         x = np.arange(24)
 
-        # Zeichnet die stündliche Erzeugung als blaue Linie mit Markierungspunkten
+        # Zeichnet die stündliche Erzeugung als rosa Linie mit Markierungspunkten
         ax.plot(
             x,
             erzeugung,
@@ -1042,7 +1042,7 @@ class AppStunden(tk.Tk):
         # Zeigt den Verlauf und die gesamte Tageserzeugung im Diagrammtitel an
         ax.set_title(
             f"Stündliche PV-Erzeugung | "
-            f"Tageserzeugung: {tageserzeugung:.2f} kWh"
+            f"Tageserzeugung: {tageserzeugung:.2f} kW"
         )
 
         # Zeigt die Legende mit der Bezeichnung der Datenlinie an
